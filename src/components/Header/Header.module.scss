@@ -37,6 +37,9 @@
     }
 
     .titleBelow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 15px;
       font-weight: 500;
       text-transform: uppercase;
@@ -44,14 +47,30 @@
       margin-top: 4px;
 
       .contact {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         text-align: right;
 
         a,
         a:link,
         a:hover,
         a:visited {
+          display: inline-flex;
+          align-items: center;
+          line-height: 0;
           text-decoration: none;
           color: #5f9ecc;
+        }
+
+        .socialIcon {
+          display: block;
+          height: 20px;
+          width: auto;
+          object-fit: contain;
+        }
+
+        .linkedinIcon {
         }
       }
     }

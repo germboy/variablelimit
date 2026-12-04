@@ -1,0 +1,14 @@
+---
+description: Prevent automatic dev server startup and browser launches
+alwaysApply: true
+---
+
+When modifying this project:
+- Make the requested code changes only.
+- Do not start, restart, or stop the development server.
+- Do not run `npm run dev`, `npm start`, `yarn dev`, `pnpm dev`, or equivalent commands unless I explicitly ask.
+- Do not open a browser, launch a browser preview, or open the application in a new tab.
+- Do not use browser automation or preview tools to verify changes unless I explicitly ask.
+- Do not automatically run the application after making changes.
+- You may inspect files and run appropriate non-server checks, such as linting or type checking, when useful.
+- After making changes, summarize what you changed and let me test it in my existing browser.

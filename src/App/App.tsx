@@ -68,12 +68,10 @@ const Page = ({ children, className, ...rest }: any) => {
       <Cell className={css.contentWrapper}>
         <div className={css.content}>
           <Header
-            subTitle={["Jeremy Thomas", "Software Engineer"]}
+            subTitle={["Jeremy Thomas", "Sr. Software Engineer"]}
             title={headerTitle}
             titleBelow={["Web", "Mobile", "TV"]}
-          >
-            Twitter
-          </Header>
+          />
           {children}
         </div>
       </Cell>

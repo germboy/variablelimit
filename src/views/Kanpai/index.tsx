@@ -10,7 +10,7 @@ import css from './index.module.scss';
 
 const Preview = (
 	<p>
-		I helped developed this website for a local Japanese steakhouse. I was responsible for creating a custom WordPress CMS that allowed managing menu
+		I helped develop this website for a local Japanese steakhouse. I was responsible for creating a custom WordPress CMS that allowed managing menu
 		items for each restaurant location.
 	</p>
 );
