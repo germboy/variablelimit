@@ -31,22 +31,29 @@ const View = (
 			and even iOS/Android (via Cordova or PhoneGap). It got its start on webOS for mobile and tablet devices and grew
 			to support TVs.
 		</p>
+		{/*
+		// TODO: Show links to Enyo JS website and sampler when they do not show a security warning
 		<div>
 			<a href="https://enyojs.com/" target="_blank" rel="noopener noreferrer">Enyo JS Website</a>
 		</div>
 		<div>
 			<a href="https://enyojs.com/sampler/latest/" target="_blank" rel="noopener noreferrer">Enyo JS Sampler</a>
 		</div>
+		-->
+		*/}
 		<p>
 			In addition to the core Enyo framework, I also implemented components within
 			the family of Enyo UI libraries: Onyx for mobile and Moonstone for TV.
 		</p>
+		{/*
+		// TODO: Show links to Enyo JS website and sampler when they do not show a security warning
 		<div>
 			<a href="https://enyojs.com/sampler/latest/onyx/index.html" target="_blank" rel="noopener noreferrer">Onyx Sampler</a>
 		</div>
 		<div>
 			<a href="https://enyojs.com/sampler/latest/moonstone/index.html" target="_blank" rel="noopener noreferrer">Moonstone Sampler</a>
 		</div>
+		*/}
 		<Divider size="tall">Synergy</Divider>
 		<p>
 			I also added Twitter integration to the webOS Synergy service. This allowed for seamless posting of

@@ -101,7 +101,7 @@ const getSubtitle = (strings) => {
   );
 };
 
-const HeaderBase = ({ children, subTitle, title, titleBelow, ...rest }) => {
+const HeaderBase = ({ subTitle, title, titleBelow, ...rest }) => {
   const subtitleFormatted = getSubtitle(subTitle);
   const titleFormatted = getTitle(title);
   const titleBelowFormatted = getTitleBelow(titleBelow);
@@ -119,16 +119,26 @@ const HeaderBase = ({ children, subTitle, title, titleBelow, ...rest }) => {
               href="https://twitter.com/germboy"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="X (Twitter)"
             >
-              {children}
+              <img
+                src="/logos/x.svg"
+                alt="X (Twitter)"
+                className={css.socialIcon}
+              />
             </a>
             <Delimiter>|</Delimiter>
             <a
               href="https://www.linkedin.com/in/germboy/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
             >
-              LinkedIn
+              <img
+                src="/logos/linkedin-white.png"
+                alt="LinkedIn"
+                className={`${css.socialIcon} ${css.linkedinIcon}`}
+              />
             </a>
           </Cell>
         </Row>
