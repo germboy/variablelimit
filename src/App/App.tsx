@@ -44,11 +44,15 @@ const getView = (item?: any) => {
     View = <Portfolio>{items}</Portfolio>;
   } else {
     title = (
-      <>
-        <Link to={headerTitle[0].link}>{titleBase}</Link>
-        <Delimiter>&gt;</Delimiter>
-        {(items[item].useSubtitle && items[item].subtitle) || items[item].title}
-      </>
+      <span className={css.projectHeading}>
+        <span>
+          <Link to={headerTitle[0].link}>{titleBase}</Link>
+          <Delimiter>&gt;</Delimiter>
+          {(items[item].useSubtitle && items[item].subtitle) ||
+            items[item].title}
+        </span>
+        <span className={css.projectYear}>{items[item].year}</span>
+      </span>
     );
     View = items[item].view;
   }
