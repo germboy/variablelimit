@@ -28,7 +28,7 @@ const glowRightClasses = classNames(css.sideBar, css.right);
 
 const headerTitle = [
   {
-    content: "Variable Limit",
+    content: "Jeremy Thomas",
     link: "/",
   },
 ];
@@ -72,9 +72,9 @@ const Page = ({ children, className, ...rest }: any) => {
       <Cell className={css.contentWrapper}>
         <div className={css.content}>
           <Header
-            subTitle={["Jeremy Thomas", "Sr. Software Engineer"]}
+            subTitle={["Sr. Software Engineer"]}
             title={headerTitle}
-            titleBelow={["Web", "Mobile", "TV"]}
+            titleBelow={["Web", "Mobile", "Connected TV"]}
           />
           {children}
         </div>

@@ -35,15 +35,15 @@ const getTitle = (title) => {
         content.split(" ").reduce((result, item, i) => {
           const char = item.charAt(0);
           const rest = item.substr(1);
-          const delimiter = i ? "." : "";
+          const delimiter = i ? " " : "";
 
           return (
             <>
               {result}
               {delimiter}
-              <Delimiter className={css.large} noSpace>
+              {/* <Delimiter className={css.large} noSpace> */}
                 {char}
-              </Delimiter>
+              {/* </Delimiter> */}
               {rest}
             </>
           );
