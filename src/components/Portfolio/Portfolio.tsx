@@ -41,6 +41,7 @@ const items = [
     link: "portfolio/rumble",
     view: viewRumble,
     useSubtitle: true,
+    year: "2022 - 2026",
   },
   {
     children: previewLG,
@@ -51,6 +52,7 @@ const items = [
     link: "portfolio/lg-webos",
     view: viewLG,
     useSubtitle: true,
+    year: "2013 - 2020",
   },
   /*{
 		children: <p>
@@ -72,6 +74,7 @@ const items = [
     src: imageBackseatGamer,
     link: "portfolio/backseat-gamer",
     view: viewBackseatGamer,
+    year: "2019",
   },
   {
     children: previewRadius,
@@ -82,6 +85,7 @@ const items = [
     src: imageRadius,
     link: "portfolio/radius",
     view: viewRadius,
+    year: "2011",
   },
   {
     children: previewHP,
@@ -93,6 +97,7 @@ const items = [
     src: imageHP,
     link: "portfolio/hp",
     view: viewHP,
+    year: "2011 - 2013",
   },
   /*{
 		children: descriptionEnyo,
@@ -111,6 +116,7 @@ const items = [
     src: imageBadKitty,
     link: "portfolio/bad-kitty",
     view: viewBadKitty,
+    year: "2010",
   },
   {
     children: previewNoble,
@@ -121,6 +127,7 @@ const items = [
     src: imageNoble,
     link: "portfolio/noble",
     view: viewNoble,
+    year: "2011",
   },
   {
     children: previewPorva,
@@ -131,6 +138,7 @@ const items = [
     src: imagePorva,
     link: "portfolio/porva",
     view: viewPorva,
+    year: "2020",
   },
   {
     children: previewKanpai,
@@ -141,6 +149,7 @@ const items = [
     src: imageKanpai,
     link: "portfolio/kanpai",
     view: viewKanpai,
+    year: "2010",
   },
 ];
 

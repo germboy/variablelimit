@@ -32,11 +32,15 @@ const View = (
     </p> */}
     <div className={css.listHeader}>Stack</div>
     <ul>
-      <li>React</li>
-      <li>Enact</li>
-      {/* <li>LESS</li> */}
-      {/* <li>PHP</li>
-      <li>MySQL</li> */}
+      <li>React, Preact, Enact</li>
+      <li>TypeScript</li>
+      <li>Spotlight (TV remote navigation and focus management)</li>
+      <li>LG webOS</li>
+      <li>Samsung Tizen</li>
+      <li>Xbox (UWP / WebView2)</li>
+      <li>hls.js</li>
+      <li>Zustand</li>
+      <li>Sentry</li>
     </ul>
     {/* <div className={css.centered}>
       <iframe
