@@ -95,8 +95,28 @@ $light-cover-height: calc(#{$light-glow-height} - #{$light-height});
 
     .content {
       position: relative;
+
+      li {
+        margin-bottom: 0.25rem;
+      }
     }
   }
+}
+
+.projectHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.projectYear {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 500;
+  color: #949393;
+  white-space: nowrap;
 }
 
 .popup {

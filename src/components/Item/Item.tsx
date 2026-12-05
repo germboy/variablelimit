@@ -97,6 +97,7 @@ const ItemBase = ({
   title,
   titleBelow,
   view,
+  year,
   ...rest
 }: any) => {
   const classes = classNames(className, componentCSS.item);
@@ -119,7 +120,12 @@ const ItemBase = ({
         />
       </Link>
       <div className={componentCSS.content}>
-        {title ? <div className={componentCSS.title}>{ItemTitle}</div> : null}
+        {title ? (
+          <div className={componentCSS.title}>
+            {ItemTitle}
+            {year ? <div className={componentCSS.year}>{year}</div> : null}
+          </div>
+        ) : null}
         {/*subtitle ?
 					<div className={componentCSS.subtitle}>{subtitle}</div> :
 					null
