@@ -18,7 +18,8 @@ $light-cover-height: calc(#{$light-glow-height} - #{$light-height});
 
 .app {
   font-family: "dosis";
-  font-weight: 200;
+  font-weight: 400;
+  line-height: 1.5;
   display: flex;
   margin: 0;
   box-sizing: border-box;
@@ -115,7 +116,7 @@ $light-cover-height: calc(#{$light-glow-height} - #{$light-height});
   margin-left: auto;
   font-size: 18px;
   font-weight: 500;
-  color: #949393;
+  color: #b4b4b4;
   white-space: nowrap;
 }
 
