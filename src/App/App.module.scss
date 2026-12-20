@@ -6,17 +6,52 @@
   margin: 0;
   box-sizing: border-box;
   position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  min-height: 100dvh;
 
   .sideBar {
     flex: 1;
     width: 0;
+    align-self: stretch;
+    min-height: 100%;
+    min-height: 100dvh;
     position: relative;
-    z-index: 1;
+    z-index: 0;
+    background: transparent;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to right,
+        #05060a 0%,
+        rgba(8, 9, 14, 0.9) 32%,
+        rgba(14, 16, 24, 0.42) 62%,
+        rgba(18, 20, 26, 0.1) 84%,
+        rgba(18, 20, 26, 0) 100%
+      );
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    &:last-child::before {
+      background: linear-gradient(
+        to left,
+        #05060a 0%,
+        rgba(8, 9, 14, 0.9) 32%,
+        rgba(14, 16, 24, 0.42) 62%,
+        rgba(18, 20, 26, 0.1) 84%,
+        rgba(18, 20, 26, 0) 100%
+      );
+    }
   }
 
   .contentWrapper {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     width: 960px;
     background: transparent;
 
@@ -32,6 +67,7 @@
 }
 
 .pageFade {
+  padding: 0 10px;
   animation: pageFadeIn 180ms ease;
 }
 
