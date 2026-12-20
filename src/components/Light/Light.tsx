@@ -21,6 +21,8 @@ const GLOW_WIDTH = 170;
 const FLICKER_START = 0.74;
 const FLICKER_OFF = 0.08;
 const FLICKER_EASE_MS = 14;
+const SHIMMER_AMOUNT = 0.045;
+const SHIMMER_TRAVEL = 0.03;
 const BURST_GAP_MIN_MS = 3800;
 const BURST_GAP_MAX_MS = 8600;
 const BLINK_COUNT_MIN = 2;
@@ -44,6 +46,8 @@ uniform vec2 uTube;
 uniform float uTubeY;
 uniform float uDpr;
 uniform float uFlicker;
+uniform float uShimmer;
+uniform float uTime;
 uniform vec3 uColorLeft;
 uniform vec3 uColorMid;
 uniform vec3 uColorRight;
@@ -59,6 +63,7 @@ uniform float uGlowStrength;
 uniform float uGlowFalloff;
 uniform float uGlowWidth;
 uniform float uFlickerStart;
+uniform float uShimmerTravel;
 
 vec3 palette(float t) {
   t = clamp(t, 0.0, 1.0);
@@ -91,13 +96,15 @@ void main() {
     neon = uColorRight;
   }
 
+  float travel = 0.5 + 0.5 * sin(along * 9.42477796 - uTime * 0.72);
+  float idle = uShimmer * mix(1.0 - uShimmerTravel, 1.0 + uShimmerTravel, travel);
   float rightEnd = smoothstep(uFlickerStart, 0.97, along);
-  float localEmit = mix(1.0, uFlicker, rightEnd);
+  float localEmit = mix(1.0, uFlicker, rightEnd) * idle;
 
   float core = gauss(dist, uCoreRadius);
   float tubeBody = gauss(dist, uUnlitSheathRadius);
   float localBloom = gauss(dist, uBloomRadius) * uBloomStrength * localEmit;
-  float halo = gauss(dist, uHaloRadius) * uHaloStrength;
+  float halo = gauss(dist, uHaloRadius) * uHaloStrength * idle;
 
   float spillY = max(px.y - uTubeY, 0.0);
   float gutterDist = 0.0;
@@ -109,7 +116,8 @@ void main() {
   float spill =
     exp(-spillY / uGlowFalloff) *
     exp(-gutterDist / uGlowWidth) *
-    uGlowStrength;
+    uGlowStrength *
+    mix(1.0, idle, 0.65);
 
   float bodyStrength = mix(uUnlitSheathStrength, 1.05, localEmit);
   vec3 color = vec3(0.0);
@@ -190,6 +198,15 @@ const scheduleBurst = (
   state.nextBurstAt = t + randomBetween(BURST_GAP_MIN_MS, BURST_GAP_MAX_MS);
 };
 
+const shimmerAt = (now: number) => {
+  const t = now / 1000;
+  const wave =
+    Math.sin(t * 1.12) * 0.52 +
+    Math.sin(t * 0.43 + 1.7) * 0.33 +
+    Math.sin(t * 1.91 + 0.4) * 0.15;
+  return 1 + wave * SHIMMER_AMOUNT;
+};
+
 const flickerAt = (
   state: ReturnType<typeof createFlickerState>,
   now: number,
@@ -252,6 +269,8 @@ const Light = () => {
       tubeY: gl.getUniformLocation(program, "uTubeY"),
       dpr: gl.getUniformLocation(program, "uDpr"),
       flicker: gl.getUniformLocation(program, "uFlicker"),
+      shimmer: gl.getUniformLocation(program, "uShimmer"),
+      time: gl.getUniformLocation(program, "uTime"),
       colorLeft: gl.getUniformLocation(program, "uColorLeft"),
       colorMid: gl.getUniformLocation(program, "uColorMid"),
       colorRight: gl.getUniformLocation(program, "uColorRight"),
@@ -267,6 +286,7 @@ const Light = () => {
       glowFalloff: gl.getUniformLocation(program, "uGlowFalloff"),
       glowWidth: gl.getUniformLocation(program, "uGlowWidth"),
       flickerStart: gl.getUniformLocation(program, "uFlickerStart"),
+      shimmerTravel: gl.getUniformLocation(program, "uShimmerTravel"),
     };
 
     gl.useProgram(program);
@@ -289,6 +309,7 @@ const Light = () => {
     gl.uniform1f(uniforms.glowFalloff, GLOW_FALLOFF);
     gl.uniform1f(uniforms.glowWidth, GLOW_WIDTH);
     gl.uniform1f(uniforms.flickerStart, FLICKER_START);
+    gl.uniform1f(uniforms.shimmerTravel, SHIMMER_TRAVEL);
     gl.uniform1f(uniforms.tubeY, TUBE_Y);
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -323,7 +344,8 @@ const Light = () => {
     const draw = (now: number) => {
       const dt = Math.min(32, now - lastNow);
       lastNow = now;
-      const target = motionQuery.matches ? 1 : flickerAt(flickerState, now);
+      const reduceMotion = motionQuery.matches;
+      const target = reduceMotion ? 1 : flickerAt(flickerState, now);
       const ease = 1 - Math.exp(-dt / FLICKER_EASE_MS);
       flicker += (target - flicker) * ease;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -334,6 +356,9 @@ const Light = () => {
       gl.uniform2f(uniforms.tube, tubeLeft, tubeRight);
       gl.uniform1f(uniforms.dpr, dpr);
       gl.uniform1f(uniforms.flicker, flicker);
+      gl.uniform1f(uniforms.shimmer, reduceMotion ? 1 : shimmerAt(now));
+      gl.uniform1f(uniforms.shimmerTravel, reduceMotion ? 0 : SHIMMER_TRAVEL);
+      gl.uniform1f(uniforms.time, reduceMotion ? 0 : now / 1000);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       frameId = requestAnimationFrame(draw);
     };
