@@ -6,7 +6,6 @@ import React, { Fragment } from "react";
 import { Link } from "react-router-dom";
 
 import Delimiter from "../Delimiter";
-import Light from "../Light";
 
 import css from "./Header.module.scss";
 
@@ -108,7 +107,7 @@ const HeaderBase = ({ subTitle, title, titleBelow, ...rest }) => {
 
   return (
     <header {...rest} className={css.header}>
-      <Light />
+      <div className={css.lightSpacer} aria-hidden="true" />
       <div className={css.content}>
         <h1 className={css.title}>{titleFormatted}</h1>
         <h2 className={css.subtitle}>{subtitleFormatted}</h2>

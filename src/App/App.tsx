@@ -18,13 +18,11 @@ import { Cell, Row } from "../components/Layout/Layout";
 import Delimiter from "../components/Delimiter";
 import Divider from "../components/Divider";
 import Header from "../components/Header";
+import Light from "../components/Light";
 import { items, Portfolio } from "../components/Portfolio";
 //import Popup from './components/Popup';
 
 import css from "./App.module.scss";
-
-const glowLeftClasses = classNames(css.sideBar, css.left);
-const glowRightClasses = classNames(css.sideBar, css.right);
 
 const headerTitle = [
   {
@@ -68,8 +66,9 @@ const Page = ({ children, className, ...rest }: any) => {
   const classes = classNames(className, css.app);
   return (
     <Row className={classes} {...rest}>
-      <Cell className={glowLeftClasses} />
-      <Cell className={css.contentWrapper}>
+      <Light />
+      <Cell className={css.sideBar} />
+      <Cell className={css.contentWrapper} data-light-column="">
         <div className={css.content}>
           <Header
             subTitle={["Sr. Software Engineer"]}
@@ -79,7 +78,7 @@ const Page = ({ children, className, ...rest }: any) => {
           {children}
         </div>
       </Cell>
-      <Cell className={glowRightClasses} />
+      <Cell className={css.sideBar} />
     </Row>
   );
 };

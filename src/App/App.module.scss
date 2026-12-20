@@ -1,21 +1,3 @@
-$light-height: 4px;
-$light-glow-height: 250px;
-$light-cover-height: calc(#{$light-glow-height} - #{$light-height});
-
-@mixin glow {
-  content: "";
-  background-image: linear-gradient(
-    to bottom,
-    rgba(40, 40, 40, 0) -250%,
-    rgba(40, 40, 40, 1) 90%
-  );
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: $light-cover-height;
-}
-
 .app {
   font-family: "dosis";
   font-weight: 400;
@@ -23,79 +5,24 @@ $light-cover-height: calc(#{$light-glow-height} - #{$light-height});
   display: flex;
   margin: 0;
   box-sizing: border-box;
+  position: relative;
 
   .sideBar {
-    background-size: 100% $light-cover-height;
-    background-repeat: no-repeat;
     flex: 1;
     width: 0;
     position: relative;
-
-    &::before {
-      @include glow;
-    }
-
-    &.left {
-      background-image: linear-gradient(
-        90deg,
-        rgba(255, 10, 42, 1) 0%,
-        rgba(255, 10, 42, 1) 100%
-      );
-
-      &::after {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: $light-cover-height;
-
-        background-image: linear-gradient(
-          290deg,
-          rgba(40, 40, 40, 0) 50%,
-          #282828
-        );
-      }
-    }
-
-    &.right {
-      background-image: linear-gradient(
-        90deg,
-        rgba(1, 113, 188, 1) 0%,
-        rgba(1, 113, 188, 1) 100%
-      );
-
-      &::after {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: $light-cover-height;
-
-        background-image: linear-gradient(
-          90deg,
-          rgba(40, 40, 40, 0) 50%,
-          #282828
-        );
-      }
-    }
+    z-index: 1;
   }
 
   .contentWrapper {
     position: relative;
+    z-index: 1;
     width: 960px;
-    background-image: linear-gradient(
-      90deg,
-      rgba(255, 10, 42, 1) 0%,
-      rgba(255, 49, 215, 1) 50%,
-      rgba(1, 113, 188, 1) 100%
-    );
-    background-size: 100% $light-cover-height;
-    background-repeat: no-repeat;
-
-    &::before {
-      @include glow;
-    }
+    background: transparent;
 
     .content {
       position: relative;
+      z-index: 1;
 
       li {
         margin-bottom: 0.25rem;

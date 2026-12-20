@@ -1,11 +1,22 @@
 .header {
   min-height: 100px;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  background: transparent;
   border-bottom: 1px solid #676565;
   box-shadow: 0 5px 4px -4px #000;
+
+  .lightSpacer {
+    height: 4px;
+  }
 
   .content {
     //font-family: 'dosis';
     //font-weight: 200;
+    position: relative;
+    z-index: 1;
+    background: transparent;
     text-shadow: 2px 2px 2px #000;
     transform: scaleY(0.9);
     padding: 10px 0;
