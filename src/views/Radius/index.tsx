@@ -1,6 +1,7 @@
 import React from "react";
 
 import ImageItem from "../../components/ImageItem";
+import MediaFrame from "../../components/MediaFrame";
 
 import image1 from "../../images/portfolio/radius/image01.png";
 import image2 from "../../images/portfolio/radius/image02.png";
@@ -22,7 +23,7 @@ const View = (
     {/* <p>
 			<a href="https://www.webosnation.com/radius" target="_blank" rel="noopener noreferrer">App Catalog Listing</a>
 		</p> */}
-    <div className={css.centered}>
+    <MediaFrame title="Third-party Radius Walk-through">
       <iframe
         title="radiusReview"
         width="560"
@@ -32,8 +33,7 @@ const View = (
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       ></iframe>
-      <div className={css.title}>Third-party Radius Walk-through</div>
-    </div>
+    </MediaFrame>
     <ImageItem imageClassName={css.image} src={image1} title="Splash View" />
     <ImageItem
       imageClassName={css.image}

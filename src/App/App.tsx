@@ -12,19 +12,18 @@ import {
   Switch,
   Route,
   withRouter,
+  useLocation,
 } from "react-router-dom";
 
 import { Cell, Row } from "../components/Layout/Layout";
 import Delimiter from "../components/Delimiter";
 import Divider from "../components/Divider";
 import Header from "../components/Header";
+import Light from "../components/Light";
 import { items, Portfolio } from "../components/Portfolio";
 //import Popup from './components/Popup';
 
 import css from "./App.module.scss";
-
-const glowLeftClasses = classNames(css.sideBar, css.left);
-const glowRightClasses = classNames(css.sideBar, css.right);
 
 const headerTitle = [
   {
@@ -68,8 +67,9 @@ const Page = ({ children, className, ...rest }: any) => {
   const classes = classNames(className, css.app);
   return (
     <Row className={classes} {...rest}>
-      <Cell className={glowLeftClasses} />
-      <Cell className={css.contentWrapper}>
+      <Light />
+      <Cell className={css.sideBar} />
+      <Cell className={css.contentWrapper} data-light-column="">
         <div className={css.content}>
           <Header
             subTitle={["Sr. Software Engineer"]}
@@ -79,7 +79,7 @@ const Page = ({ children, className, ...rest }: any) => {
           {children}
         </div>
       </Cell>
-      <Cell className={glowRightClasses} />
+      <Cell className={css.sideBar} />
     </Row>
   );
 };
@@ -94,18 +94,23 @@ const getPages = () => {
         //console.log('key: ', rest, link, Content);
         return (
           <Route key={key} path={`/${link}`}>
-            <Page>{View}</Page>
+            {View}
           </Route>
         );
       })}
-      <Route path="/">
-        <Page>{Home}</Page>
-      </Route>
+      <Route path="/">{Home}</Route>
     </Switch>
   );
 };
 
-const pages = getPages();
+const RouteFade = ({ children }: any) => {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className={css.pageFade}>
+      {children}
+    </div>
+  );
+};
 
 class ScrollToTopBase extends React.Component {
   componentDidUpdate(prevProps: any) {
@@ -126,7 +131,11 @@ const ScrollToTop = withRouter(ScrollToTopBase);
 const AppBase = () => {
   return (
     <Router>
-      <ScrollToTop>{pages}</ScrollToTop>
+      <ScrollToTop>
+        <Page>
+          <RouteFade>{getPages()}</RouteFade>
+        </Page>
+      </ScrollToTop>
     </Router>
   );
 };
