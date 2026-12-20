@@ -24,9 +24,20 @@
 
 	a,
 	a:link,
-	a:hover,
 	a:visited {
 		text-decoration: none;
 		color: #ececec;
+		transition: color 160ms ease;
+	}
+
+	a:hover {
+		text-decoration: none;
+		color: #9aefff;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.divider a {
+		transition: none;
 	}
 }

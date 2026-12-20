@@ -31,10 +31,15 @@
 
       a,
       a:link,
-      a:hover,
       a:visited {
         text-decoration: none;
         color: #ececec;
+        transition: color 160ms ease;
+      }
+
+      a:hover {
+        text-decoration: none;
+        color: #9aefff;
       }
 
       .large {
@@ -67,7 +72,6 @@
 
         a,
         a:link,
-        a:hover,
         a:visited {
           display: inline-flex;
           align-items: center;
@@ -76,11 +80,27 @@
           color: #5f9ecc;
         }
 
+        a:hover {
+          display: inline-flex;
+          align-items: center;
+          line-height: 0;
+          text-decoration: none;
+        }
+
         .socialIcon {
           display: block;
           height: 20px;
           width: auto;
           object-fit: contain;
+          opacity: 0.86;
+          transition:
+            opacity 160ms ease,
+            filter 160ms ease;
+        }
+
+        a:hover .socialIcon {
+          opacity: 1;
+          filter: brightness(1.18) drop-shadow(0 0 4px rgba(0, 229, 255, 0.35));
         }
 
         .linkedinIcon {
@@ -92,5 +112,12 @@
       color: #4a4a4a;
       margin: 0 10px;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .content .title a,
+  .header .content .titleBelow .contact .socialIcon {
+    transition: none;
   }
 }

@@ -64,8 +64,20 @@
 }
 
 a:link,
-a:hover,
 a:visited {
   text-decoration: none;
   color: #5f9ecc;
+  transition: color 160ms ease;
+}
+
+a:hover {
+  text-decoration: none;
+  color: #7ad7ea;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a:link,
+  a:visited {
+    transition: none;
+  }
 }

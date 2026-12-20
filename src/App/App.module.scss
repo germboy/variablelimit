@@ -31,6 +31,26 @@
   }
 }
 
+.pageFade {
+  animation: pageFadeIn 180ms ease;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageFade {
+    animation: none;
+  }
+}
+
 .projectHeading {
   display: flex;
   justify-content: space-between;

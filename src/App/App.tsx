@@ -12,6 +12,7 @@ import {
   Switch,
   Route,
   withRouter,
+  useLocation,
 } from "react-router-dom";
 
 import { Cell, Row } from "../components/Layout/Layout";
@@ -93,18 +94,23 @@ const getPages = () => {
         //console.log('key: ', rest, link, Content);
         return (
           <Route key={key} path={`/${link}`}>
-            <Page>{View}</Page>
+            {View}
           </Route>
         );
       })}
-      <Route path="/">
-        <Page>{Home}</Page>
-      </Route>
+      <Route path="/">{Home}</Route>
     </Switch>
   );
 };
 
-const pages = getPages();
+const RouteFade = ({ children }: any) => {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className={css.pageFade}>
+      {children}
+    </div>
+  );
+};
 
 class ScrollToTopBase extends React.Component {
   componentDidUpdate(prevProps: any) {
@@ -125,7 +131,11 @@ const ScrollToTop = withRouter(ScrollToTopBase);
 const AppBase = () => {
   return (
     <Router>
-      <ScrollToTop>{pages}</ScrollToTop>
+      <ScrollToTop>
+        <Page>
+          <RouteFade>{getPages()}</RouteFade>
+        </Page>
+      </ScrollToTop>
     </Router>
   );
 };
