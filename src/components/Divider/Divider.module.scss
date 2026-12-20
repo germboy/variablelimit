@@ -1,11 +1,11 @@
 .divider {
 	//min-height: 100px;
-	border-bottom: 1px solid #676565;
+	border-bottom: 1px solid rgba(180, 200, 220, 0.18);
 	box-shadow: 0 5px 4px -4px #000;
 	font-size: 30px;
 	font-weight: 300;
 	margin: 10px 0 0;
-	padding-bottom: 10px;
+	padding: 0 0 10px;
 	
 	&.tall {
 		margin-top: 30px;
@@ -24,9 +24,20 @@
 
 	a,
 	a:link,
-	a:hover,
 	a:visited {
 		text-decoration: none;
 		color: #ececec;
+		transition: color 160ms ease;
+	}
+
+	a:hover {
+		text-decoration: none;
+		color: #9aefff;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.divider a {
+		transition: none;
 	}
 }

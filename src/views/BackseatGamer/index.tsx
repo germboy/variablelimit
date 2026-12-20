@@ -1,6 +1,7 @@
 // import React from 'react';
 
 import ImageItem from "../../components/ImageItem";
+import MediaFrame from "../../components/MediaFrame";
 
 import image1 from "../../images/portfolio/backseatGamer/image01.jpg";
 import image2 from "../../images/portfolio/backseatGamer/image02.jpg";
@@ -36,7 +37,7 @@ const View = (
       <li>PHP</li>
       <li>MySQL</li>
     </ul>
-    <div className={css.centered}>
+    <MediaFrame title="Backseat Gamer Walk-through">
       <iframe
         title="backseatGamer"
         src="https://player.vimeo.com/video/459819865"
@@ -46,8 +47,7 @@ const View = (
         allow="autoplay; fullscreen"
         allowFullScreen
       ></iframe>
-      <div className={css.title}>Backseat Gamer Walk-through</div>
-    </div>
+    </MediaFrame>
     <ImageItem imageClassName={css.image} src={image1} title="Home View" />
     <ImageItem
       imageClassName={css.image}

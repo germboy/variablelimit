@@ -1,14 +1,25 @@
 .header {
   min-height: 100px;
-  border-bottom: 1px solid #676565;
+  overflow: visible;
+  position: relative;
+  z-index: 3;
+  background: transparent;
+  border-bottom: 1px solid rgba(180, 200, 220, 0.18);
   box-shadow: 0 5px 4px -4px #000;
+
+  .lightSpacer {
+    height: 4px;
+  }
 
   .content {
     //font-family: 'dosis';
     //font-weight: 200;
+    position: relative;
+    z-index: 1;
+    background: transparent;
     text-shadow: 2px 2px 2px #000;
     transform: scaleY(0.9);
-    padding: 10px 0;
+    padding: 10px;
 
     .title {
       font-size: 40px;
@@ -20,10 +31,15 @@
 
       a,
       a:link,
-      a:hover,
       a:visited {
         text-decoration: none;
         color: #ececec;
+        transition: color 160ms ease;
+      }
+
+      a:hover {
+        text-decoration: none;
+        color: #9aefff;
       }
 
       .large {
@@ -45,7 +61,7 @@
       font-weight: 500;
       // text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #b4b4b4;
+      color: #c4c6ce;
       margin-top: 4px;
 
       .contact {
@@ -56,13 +72,19 @@
 
         a,
         a:link,
-        a:hover,
         a:visited {
           display: inline-flex;
           align-items: center;
           line-height: 0;
           text-decoration: none;
-          color: #5f9ecc;
+          color: #7ad7ea;
+        }
+
+        a:hover {
+          display: inline-flex;
+          align-items: center;
+          line-height: 0;
+          text-decoration: none;
         }
 
         .socialIcon {
@@ -70,6 +92,15 @@
           height: 20px;
           width: auto;
           object-fit: contain;
+          opacity: 0.86;
+          transition:
+            opacity 160ms ease,
+            filter 160ms ease;
+        }
+
+        a:hover .socialIcon {
+          opacity: 1;
+          filter: brightness(1.18) drop-shadow(0 0 4px rgba(0, 229, 255, 0.35));
         }
 
         .linkedinIcon {
@@ -81,5 +112,12 @@
       color: #4a4a4a;
       margin: 0 10px;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .content .title a,
+  .header .content .titleBelow .contact .socialIcon {
+    transition: none;
   }
 }
