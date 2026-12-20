@@ -9,7 +9,8 @@ const COLOR_RIGHT: [number, number, number] = [0.0, 0.898, 1.0]; // #00e5ff
 const TUBE_Y = 3.5;
 const CORE_RADIUS = 0.36;
 const CORE_STRENGTH = 0.38;
-const SHEATH_RADIUS = 2.15;
+const UNLIT_SHEATH_RADIUS = 2.35;
+const UNLIT_SHEATH_STRENGTH = 0.4;
 const BLOOM_RADIUS = 14;
 const BLOOM_STRENGTH = 0.4;
 const HALO_RADIUS = 78;
@@ -19,6 +20,7 @@ const GLOW_FALLOFF = 170;
 const GLOW_WIDTH = 170;
 const FLICKER_START = 0.74;
 const FLICKER_OFF = 0.08;
+const FLICKER_EASE_MS = 14;
 const BURST_GAP_MIN_MS = 3800;
 const BURST_GAP_MAX_MS = 8600;
 const BLINK_COUNT_MIN = 2;
@@ -47,7 +49,8 @@ uniform vec3 uColorMid;
 uniform vec3 uColorRight;
 uniform float uCoreRadius;
 uniform float uCoreStrength;
-uniform float uSheathRadius;
+uniform float uUnlitSheathRadius;
+uniform float uUnlitSheathStrength;
 uniform float uBloomRadius;
 uniform float uBloomStrength;
 uniform float uHaloRadius;
@@ -89,14 +92,11 @@ void main() {
   }
 
   float rightEnd = smoothstep(uFlickerStart, 0.97, along);
-  if (px.x > tubeRight) {
-    rightEnd = 1.0;
-  }
-  float intensity = mix(1.0, uFlicker, rightEnd);
+  float localEmit = mix(1.0, uFlicker, rightEnd);
 
   float core = gauss(dist, uCoreRadius);
-  float sheath = gauss(dist, uSheathRadius);
-  float bloom = gauss(dist, uBloomRadius) * uBloomStrength;
+  float tubeBody = gauss(dist, uUnlitSheathRadius);
+  float localBloom = gauss(dist, uBloomRadius) * uBloomStrength * localEmit;
   float halo = gauss(dist, uHaloRadius) * uHaloStrength;
 
   float spillY = max(px.y - uTubeY, 0.0);
@@ -110,14 +110,14 @@ void main() {
     exp(-spillY / uGlowFalloff) *
     exp(-gutterDist / uGlowWidth) *
     uGlowStrength;
-  spill *= smoothstep(-2.0, 8.0, px.y);
 
+  float bodyStrength = mix(uUnlitSheathStrength, 1.05, localEmit);
   vec3 color = vec3(0.0);
-  color += mix(neon, vec3(1.0), 0.45) * core * uCoreStrength * intensity;
-  color += neon * sheath * 1.05 * intensity;
-  color += neon * bloom * intensity;
-  color += neon * halo * intensity;
-  color += neon * spill * intensity;
+  color += neon * tubeBody * bodyStrength;
+  color += mix(neon, vec3(1.0), 0.45) * core * uCoreStrength * localEmit;
+  color += neon * localBloom;
+  color += neon * halo;
+  color += neon * spill;
 
   float alpha = clamp(max(color.r, max(color.g, color.b)), 0.0, 1.0);
   gl_FragColor = vec4(color, alpha);
@@ -257,7 +257,8 @@ const Light = () => {
       colorRight: gl.getUniformLocation(program, "uColorRight"),
       coreRadius: gl.getUniformLocation(program, "uCoreRadius"),
       coreStrength: gl.getUniformLocation(program, "uCoreStrength"),
-      sheathRadius: gl.getUniformLocation(program, "uSheathRadius"),
+      unlitSheathRadius: gl.getUniformLocation(program, "uUnlitSheathRadius"),
+      unlitSheathStrength: gl.getUniformLocation(program, "uUnlitSheathStrength"),
       bloomRadius: gl.getUniformLocation(program, "uBloomRadius"),
       bloomStrength: gl.getUniformLocation(program, "uBloomStrength"),
       haloRadius: gl.getUniformLocation(program, "uHaloRadius"),
@@ -278,7 +279,8 @@ const Light = () => {
     gl.uniform3fv(uniforms.colorRight, COLOR_RIGHT);
     gl.uniform1f(uniforms.coreRadius, CORE_RADIUS);
     gl.uniform1f(uniforms.coreStrength, CORE_STRENGTH);
-    gl.uniform1f(uniforms.sheathRadius, SHEATH_RADIUS);
+    gl.uniform1f(uniforms.unlitSheathRadius, UNLIT_SHEATH_RADIUS);
+    gl.uniform1f(uniforms.unlitSheathStrength, UNLIT_SHEATH_STRENGTH);
     gl.uniform1f(uniforms.bloomRadius, BLOOM_RADIUS);
     gl.uniform1f(uniforms.bloomStrength, BLOOM_STRENGTH);
     gl.uniform1f(uniforms.haloRadius, HALO_RADIUS);
@@ -295,6 +297,8 @@ const Light = () => {
     let dpr = 1;
     let tubeLeft = 0;
     let tubeRight = 1;
+    let flicker = 1;
+    let lastNow = performance.now();
 
     const measure = () => {
       const parent = canvas.parentElement;
@@ -317,7 +321,11 @@ const Light = () => {
     };
 
     const draw = (now: number) => {
-      const flicker = motionQuery.matches ? 1 : flickerAt(flickerState, now);
+      const dt = Math.min(32, now - lastNow);
+      lastNow = now;
+      const target = motionQuery.matches ? 1 : flickerAt(flickerState, now);
+      const ease = 1 - Math.exp(-dt / FLICKER_EASE_MS);
+      flicker += (target - flicker) * ease;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
