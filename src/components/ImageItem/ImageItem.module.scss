@@ -1,51 +1,50 @@
 .imageItem {
-	margin: 30px;
+	margin: 30px 10px 44px;
 	text-align: center;
 
 	.image {
-		border: 1px solid rgba(180, 200, 220, 0.18);
+		display: inline-block;
+		position: relative;
+		max-width: 100%;
 		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+		vertical-align: top;
+
+		img {
+			display: block;
+			width: auto;
+			height: 100%;
+			max-width: 100%;
+			visibility: hidden;
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: calc(100% + 8px);
+			height: 2px;
+			background: linear-gradient(
+				90deg,
+				rgba(255, 42, 109, 0.38) 0%,
+				rgba(177, 77, 255, 0.34) 50%,
+				rgba(0, 229, 255, 0.38) 100%
+			);
+			box-shadow: 0 0 6px rgba(0, 229, 255, 0.12);
+			opacity: 0.72;
+			pointer-events: none;
+		}
 	}
 
 	&.fitWidth {
 		.image {
-			width: 100%;
+			max-width: 100%;
 		}
 	}
 
 	.title {
 		text-align: center;
-		margin-top: 10px;
+		margin-top: 20px;
 		font-weight: 600;
 	}
 }
-/*
-@media only screen and (max-width: 959px) and (min-width: 768px) {
-	.imageItem {
-		.image {
-			&.landscape {
-				height: 410px;
-			}
-		}
-	}
-}
-
-@media only screen and (max-width: 767px) and (min-width: 480px) {
-	.imageItem {
-		.image {
-			&.landscape {
-				height: 410px;
-			}
-		}
-	}
-}
-
-@media only screen and (max-width: 767px) {
-	.imageItem {
-		.image {
-			&.landscape {
-				height: 146px;
-			}
-		}
-	}
-}*/
