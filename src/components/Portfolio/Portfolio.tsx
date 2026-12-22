@@ -35,24 +35,25 @@ const items = [
   {
     children: previewRumble,
     className: css.rumble,
-    title: "Connected TV",
-    subtitle: "Rumble",
+    title: "Rumble",
+    // subtitle: "Connected TV",
     src: imageRumble,
     link: "portfolio/rumble",
     view: viewRumble,
     useSubtitle: true,
-    year: "2022 - 2026",
+    year: "2022 - 2026 • Senior Software Engineer",
   },
   {
     children: previewLG,
     className: css.hp,
-    title: "webOS",
-    subtitle: "LG Electronics",
+    title: "LG Electronics",
+    // subtitle: "LG Electronics",
     src: imageLG,
     link: "portfolio/lg-webos",
     view: viewLG,
     useSubtitle: true,
-    year: "2013 - 2020",
+    //  •  ·  
+    year: "2013 - 2020 • Senior Software Engineer",
   },
   /*{
 		children: <p>
@@ -91,13 +92,13 @@ const items = [
     children: previewHP,
     className: css.hp,
     title: "webOS",
-    subtitle: "HP • Palm",
+    subtitle: "HP / Palm",
     useSubtitle: true,
     //titleBelow="TV"
     src: imageHP,
     link: "portfolio/hp",
     view: viewHP,
-    year: "2011 - 2013",
+    year: "2011 - 2013 • Software Engineer",
   },
   /*{
 		children: descriptionEnyo,
