@@ -1,6 +1,5 @@
-import React from "react";
-
 import ImageItem from "../../components/ImageItem";
+import Divider from "../../components/Divider";
 
 import image1 from "../../images/portfolio/noble/image01.png";
 import image2 from "../../images/portfolio/noble/image02.png";
@@ -12,18 +11,22 @@ import css from "./index.module.scss";
 
 const Preview = (
   <p>
-    Noble is a third-party statistics-tracking app for the popular video game
-    Halo Reach. I self-published this application on the HP webOS App Catalog
-    for mobile and tablet devices.
+    Self-published Halo Reach stats tracker for HP webOS phones and tablets.
   </p>
 );
 
 const View = (
   <>
-    {Preview}
-    {/* <p>
-			<a href="https://www.webosnation.com/noble" target="_blank" rel="noopener noreferrer">App Catalog Listing</a>
-		</p> */}
+    <p>
+      Noble is a third-party statistics-tracking app for Halo Reach. I
+      self-published it on the HP webOS App Catalog for mobile and tablet
+      devices.
+    </p>
+    <Divider size="tall">Role</Divider>
+    <p>
+      I built the client for browsing players, reviewing match history, and
+      reading detailed player and game stats on webOS devices.
+    </p>
     <ImageItem imageClassName={css.image} src={image1} title="Splash View" />
     <ImageItem
       imageClassName={css.image}

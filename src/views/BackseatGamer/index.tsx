@@ -1,7 +1,6 @@
-// import React from 'react';
-
 import ImageItem from "../../components/ImageItem";
 import MediaFrame from "../../components/MediaFrame";
+import Divider from "../../components/Divider";
 
 import image1 from "../../images/portfolio/backseatGamer/image01.jpg";
 import image2 from "../../images/portfolio/backseatGamer/image02.jpg";
@@ -11,32 +10,32 @@ import css from "./index.module.scss";
 
 const Preview = (
   <p>
-    This was a self-published passion project I created and distributed on the
-    LG webOS TV App Content Store. Backseat Gamer is a third-party client for
-    twitch.tv, delivering HLS streaming video of popular gaming content.
+    Self-published Twitch client on the LG TV store, with HLS streaming and a
+    10-foot interface built for the remote.
   </p>
 );
 
 const View = (
   <>
-    {Preview}
-    {/* <p>
-      <a
-        href="https://us.lgappstv.com/appspc/store/product/retrieveProductInfo.lge?appId=951114"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        LG webOS TV App Store Listing
-      </a>
-    </p> */}
-    <div className={css.listHeader}>Stack</div>
+    <p>
+      Backseat Gamer is a self-published third-party client for twitch.tv that I
+      created and distributed on the LG webOS TV App Content Store. It delivers
+      HLS streaming of popular gaming content in a living-room interface.
+    </p>
+    <Divider size="tall">Role</Divider>
+    <p>
+      I designed and built the TV application end to end: browsing top streams
+      and games, playing HLS video, and navigating the UI with a remote rather
+      than a pointer-first layout.
+    </p>
+    {/* <div className={css.listHeader}>Stack</div>
     <ul>
       <li>React</li>
       <li>Enact</li>
       <li>LESS</li>
       <li>PHP</li>
       <li>MySQL</li>
-    </ul>
+    </ul> */}
     <MediaFrame title="Backseat Gamer Walk-through">
       <iframe
         title="backseatGamer"

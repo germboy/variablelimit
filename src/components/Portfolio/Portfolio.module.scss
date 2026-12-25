@@ -21,9 +21,15 @@
     }
   }
 
-  .hp {
+  .lg {
     [role="img"] {
       background-color: #ffffff;
+    }
+  }
+
+  .hp {
+    [role="img"] {
+      background-color: #1a1c22;
     }
   }
 
@@ -41,7 +47,7 @@
 
   .badKitty {
     [role="img"] {
-      background-color: #e0e0e0;
+      background-color: #d8d8d8;
     }
   }
 
@@ -53,13 +59,19 @@
 
   .porva {
     [role="img"] {
-      background-color: #f2c15c;
+      background-color: #1b2430;
     }
   }
 
   .rumble {
     [role="img"] {
       background-color: #061726;
+    }
+  }
+
+  .authentic {
+    [role="img"] {
+      background-color: #efe6dc;
     }
   }
 }
