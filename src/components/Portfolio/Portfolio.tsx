@@ -58,7 +58,7 @@ const professionalItems: PortfolioItem[] = [
   {
     badges: ["React", "JavaScript", "Angular"],
     children: previewAuthentic,
-    className: css.lg,
+    className: css.authentic,
     title: "Authentic Digital",
     src: imageAuthentic,
     link: "portfolio/authentic-digital",
