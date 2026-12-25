@@ -1,9 +1,3 @@
-//import {PopupBase as Popup} from '@enact/moonstone/Popup';
-//import SpotlightRootDecorator from '@enact/spotlight/SpotlightRootDecorator';
-//import Image from '@enact/ui/Image';
-//import {FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
-// import { Cell, Row } from "@enact/ui/Layout";
-
 import classNames from "classnames";
 import React from "react";
 import {
@@ -20,8 +14,13 @@ import Delimiter from "../components/Delimiter";
 import Divider from "../components/Divider";
 import Header from "../components/Header";
 import Light from "../components/Light";
-import { items, Portfolio } from "../components/Portfolio";
-//import Popup from './components/Popup';
+import {
+  items,
+  personalItems,
+  professionalItems,
+  Portfolio,
+} from "../components/Portfolio";
+import Summary from "../components/Summary";
 
 import css from "./App.module.scss";
 
@@ -32,33 +31,25 @@ const headerTitle = [
   },
 ];
 
-//const Popup = FloatingLayerDecorator(PopupBase);
-
-const getView = (item?: any) => {
+const getView = (item: number) => {
   const titleBase = "Portfolio";
-  let View, title;
-
-  if (typeof item === "undefined") {
-    title = titleBase;
-    View = <Portfolio>{items}</Portfolio>;
-  } else {
-    title = (
-      <span className={css.projectHeading}>
-        <span>
-          <Link to={headerTitle[0].link}>{titleBase}</Link>
-          <Delimiter>&gt;</Delimiter>
-          {(items[item].useSubtitle && items[item].subtitle) ||
-            items[item].title}
-        </span>
-        <span className={css.projectYear}>{items[item].year}</span>
+  const title = (
+    <span className={css.projectHeading}>
+      <span>
+        <Link to={headerTitle[0].link}>{titleBase}</Link>
+        <Delimiter>&gt;</Delimiter>
+        {(items[item].useSubtitle && items[item].subtitle) || items[item].title}
       </span>
-    );
-    View = items[item].view;
-  }
+      <span className={css.projectYear}>
+        {items[item].period || items[item].year}
+      </span>
+    </span>
+  );
+
   return (
     <>
       <Divider>{title}</Divider>
-      {View}
+      {items[item].view}
     </>
   );
 };
@@ -72,7 +63,7 @@ const Page = ({ children, className, ...rest }: any) => {
       <Cell className={css.contentWrapper} data-light-column="">
         <div className={css.content}>
           <Header
-            subTitle={["Sr. Software Engineer"]}
+            subTitle={["Senior Software Engineer"]}
             title={headerTitle}
             titleBelow={["Web", "Mobile", "Connected TV"]}
           />
@@ -84,14 +75,23 @@ const Page = ({ children, className, ...rest }: any) => {
   );
 };
 
-const Home = getView();
+const Home = () => {
+  return (
+    <>
+      <Summary />
+      <Divider size="tall">Professional Experience</Divider>
+      <Portfolio>{professionalItems}</Portfolio>
+      <Divider size="tall">Personal Projects</Divider>
+      <Portfolio>{personalItems}</Portfolio>
+    </>
+  );
+};
 
 const getPages = () => {
   return (
     <Switch>
-      {items.map(({ key, link, subtitle, ...rest }: any, index: number) => {
+      {items.map(({ key, link }: any, index: number) => {
         const View = getView(index);
-        //console.log('key: ', rest, link, Content);
         return (
           <Route key={key} path={`/${link}`}>
             {View}
@@ -140,10 +140,6 @@ const AppBase = () => {
   );
 };
 
-const App = //FloatingLayerDecorator(
-  //SpotlightRootDecorator(
-  AppBase;
-//)
-//);
+const App = AppBase;
 
 export default App;

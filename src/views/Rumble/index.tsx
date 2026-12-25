@@ -1,36 +1,58 @@
-// import React from 'react';
-
-import ImageItem from "../../components/ImageItem";
-
-import image1 from "../../images/portfolio/backseatGamer/image01.jpg";
-import image2 from "../../images/portfolio/backseatGamer/image02.jpg";
-import image3 from "../../images/portfolio/backseatGamer/image03.jpg";
+import Divider from "../../components/Divider";
 
 import css from "./index.module.scss";
 
 const Preview = (
   <p>
-    I architected and developed video streaming applications for Connected TV
-    (LG webOS, Samsung Tizen, Microsoft Xbox) and other web platforms, focusing
-    on creating consistent experiences across diverse hardware. I owned the full
-    engineering process - from technical design through implementation, testing,
-    deployment, and production releases.
+    Technical lead for Connected TV streaming apps on LG webOS, Samsung Tizen,
+    and Xbox. Cut app launch time by 75% and navigation latency by 50%.
   </p>
 );
 
 const View = (
   <>
-    {Preview}
-    {/* <p>
-      <a
-        href="https://us.lgappstv.com/appspc/store/product/retrieveProductInfo.lge?appId=951114"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        LG webOS TV App Store Listing
-      </a>
-    </p> */}
-    <div className={css.listHeader}>Stack</div>
+    <p>
+      As Senior Software Engineer and technical lead for Rumble&apos;s Connected
+      TV applications, I architected and developed React and TypeScript
+      streaming experiences for LG webOS, Samsung Tizen, and Xbox. I owned
+      engineering initiatives from technical design through implementation,
+      testing, and production deployment.
+    </p>
+    <Divider size="tall">Role</Divider>
+    <ul>
+      <li>
+        Led Connected TV application architecture across three living-room
+        platforms with different APIs, input models, and hardware limits.
+      </li>
+      <li>
+        Built reusable components and platform abstractions so shared product
+        features could run on each device without fracturing the experience.
+      </li>
+      <li>
+        Translated Figma designs into accessible 10-foot interfaces with focus
+        management, internationalization, and accessibility for a global
+        audience.
+      </li>
+    </ul>
+    <Divider size="tall">Challenges</Divider>
+    <p>
+      Connected TV hardware varies widely in CPU, memory, and video pipeline
+      support. Playback, launch, and remote navigation all had to stay
+      responsive on both high-end and resource-constrained devices. I diagnosed
+      platform, video playback, memory, and performance issues across that
+      hardware range and tightened the shared application architecture around
+      those constraints.
+    </p>
+    <Divider size="tall">Results</Divider>
+    <ul>
+      <li>Reduced app launch time by 75%.</li>
+      <li>Reduced navigation latency by 50%.</li>
+      <li>
+        Shipped and maintained production streaming apps on LG webOS, Samsung
+        Tizen, and Xbox.
+      </li>
+    </ul>
+    {/* <div className={css.listHeader}>Stack</div>
     <ul>
       <li>React, Preact, Enact</li>
       <li>TypeScript</li>
@@ -41,26 +63,7 @@ const View = (
       <li>hls.js</li>
       <li>Zustand</li>
       <li>Sentry</li>
-    </ul>
-    {/* <div className={css.centered}>
-      <iframe
-        title="backseatGamer"
-        src="https://player.vimeo.com/video/459819865"
-        width="640"
-        height="360"
-        frameBorder="0"
-        allow="autoplay; fullscreen"
-        allowFullScreen
-      ></iframe>
-      <div className={css.title}>Backseat Gamer Walk-through</div>
-    </div>
-    <ImageItem imageClassName={css.image} src={image1} title="Home View" />
-    <ImageItem
-      imageClassName={css.image}
-      src={image2}
-      title="Top Streams View"
-    />
-    <ImageItem imageClassName={css.image} src={image3} title="Top Games View" /> */}
+    </ul> */}
   </>
 );
 
