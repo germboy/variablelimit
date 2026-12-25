@@ -1,5 +1,4 @@
 import classNames from "classnames";
-// import React from 'react';
 
 import css from "./Delimiter.module.scss";
 

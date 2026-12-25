@@ -1,6 +1,4 @@
-// import { Image as ImageBase } from "@enact/ui/Image";
 import classNames from "classnames";
-// import React from 'react';
 
 import ImageBase from "../Image";
 

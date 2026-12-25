@@ -1,6 +1,3 @@
-//import hoc from '@enact/core/hoc';
-//import Spottable from '@enact/spotlight/Spottable';
-// import Image from "@enact/ui/Image";
 import classNames from "classnames";
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
