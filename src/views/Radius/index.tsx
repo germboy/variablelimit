@@ -1,7 +1,6 @@
-import React from "react";
-
 import ImageItem from "../../components/ImageItem";
 import MediaFrame from "../../components/MediaFrame";
+import Divider from "../../components/Divider";
 
 import image1 from "../../images/portfolio/radius/image01.png";
 import image2 from "../../images/portfolio/radius/image02.png";
@@ -12,17 +11,25 @@ import css from "./index.module.scss";
 
 const Preview = (
   <p>
-    Radius is a stylish number-conversion web application that I developed and
-    distributed on the HP webOS platform for mobile phones.
+    Number-conversion web app designed and shipped for HP webOS phones while
+    working at SuperInhuman Industries.
   </p>
 );
 
 const View = (
   <>
-    {Preview}
-    {/* <p>
-			<a href="https://www.webosnation.com/radius" target="_blank" rel="noopener noreferrer">App Catalog Listing</a>
-		</p> */}
+    <p>
+      Radius is a number-conversion application I developed for SuperInhuman
+      Industries and distributed on the HP webOS platform for mobile phones. The
+      product focused on a distinctive visual design and a fast conversion flow
+      on a small touch screen.
+    </p>
+    <Divider size="tall">Role</Divider>
+    <p>
+      I implemented the application as a webOS mobile web app, covering
+      conversion selection, input, and unit selection in a compact interface
+      built for the phone form factor.
+    </p>
     <MediaFrame title="Third-party Radius Walk-through">
       <iframe
         title="radiusReview"

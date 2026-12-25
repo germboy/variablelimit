@@ -1,7 +1,6 @@
-import React from "react";
-
 import ImageItem from "../../components/ImageItem";
 import MediaFrame from "../../components/MediaFrame";
+import Divider from "../../components/Divider";
 
 import image1 from "../../images/portfolio/badKitty/image01.png";
 import image2 from "../../images/portfolio/badKitty/image02.png";
@@ -11,29 +10,28 @@ import image5 from "../../images/portfolio/badKitty/image05.png";
 
 import css from "./index.module.scss";
 
-// random app demos online
-//https://www.youtube.com/watch?v=usgPaArEkTU // precentral
-//https://www.youtube.com/watch?v=zEF2Qltdu6M // germ
-//https://vimeo.com/16130458 // germ
-//https://vimeo.com/12437413 // germ
-
 const Preview = (
   <p>
-    This was a fun and uniquely designed twitter application, and it was the
-    first project I developed for SuperInhuman Industries. Working alongside the
-    mastermind - and designer - behind this project (Hal Saville), I brought
-    this application to life as a mobile web application for the HP webOS
-    platform. It quickly received a lot of recognition and became one of the
-    highest downloaded apps in the HP webOS App Catalog.
+    Distinctive Twitter client for HP webOS, built at SuperInhuman Industries.
+    It became one of the highest downloaded apps in the webOS App Catalog.
   </p>
 );
 
 const View = (
   <>
-    {Preview}
-    {/* <p>
-			<a href="https://www.webosnation.com/bad-kitty" target="_blank" rel="noopener noreferrer">App Catalog Listing</a>
-		</p> */}
+    <p>
+      Bad Kitty was the first application I developed for SuperInhuman
+      Industries. Working with designer Hal Saville, I implemented the product
+      as a mobile web application for the HP webOS platform. It received strong
+      recognition and became one of the highest downloaded apps in the HP webOS
+      App Catalog.
+    </p>
+    <Divider size="tall">Role</Divider>
+    <p>
+      I brought the designed experience to life in the client: account
+      management, timelines, and profile views, all tuned for webOS phone
+      interaction.
+    </p>
     <MediaFrame title="Third-party Bad Kitty Review (precentral.net)">
       <iframe
         title="badKittyReview"

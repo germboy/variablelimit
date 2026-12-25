@@ -2,7 +2,7 @@
 //import Spottable from '@enact/spotlight/Spottable';
 // import Image from "@enact/ui/Image";
 import classNames from "classnames";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 
 import Image from "../Image";
@@ -86,35 +86,32 @@ const getTitle = ({ link, title, subtitle, ...rest }) => {
 };
 
 const ItemBase = ({
+  badges,
   children,
   className,
-  css,
-  description,
+  css: _css,
+  description: _description,
   link,
+  period: _period,
   sizing = "fit",
   src,
   subtitle,
   title,
   titleBelow,
-  view,
+  useSubtitle: _useSubtitle,
+  view: _view,
   year,
   ...rest
 }: any) => {
   const classes = classNames(className, componentCSS.item);
   const ItemTitle = getTitle({ link, title, subtitle });
-  //const myLink = getLink(link);
   const { Link, props: linkProps } = getLinkComponent(link);
-  //const ImageComponent = <Image className={componentCSS.image} css={css} sizing={sizing} src={src} />;
-  //const ItemImage = link ? <a href={link}>{ImageComponent}</a> : ImageComponent;
-  //const imageClasses = classNames(componentCSS.image, {[componentCSS.clickable]: onClick});
-  delete rest.useSubtitle;
 
   return (
     <div {...rest} className={classes}>
       <Link {...linkProps}>
         <Image
           className={componentCSS.image}
-          //   css={css}
           sizing={sizing}
           src={src}
         />
@@ -126,15 +123,20 @@ const ItemBase = ({
             {year ? <div className={componentCSS.year}>{year}</div> : null}
           </div>
         ) : null}
-        {/*subtitle ?
-					<div className={componentCSS.subtitle}>{subtitle}</div> :
-					null
-				*/}
         {titleBelow ? (
           <div className={componentCSS.titleBelow}>{titleBelow}</div>
         ) : null}
         {children ? (
           <div className={componentCSS.description}>{children}</div>
+        ) : null}
+        {badges?.length ? (
+          <ul className={componentCSS.badges}>
+            {badges.map((badge: string) => (
+              <li key={badge} className={componentCSS.badge}>
+                {badge}
+              </li>
+            ))}
+          </ul>
         ) : null}
       </div>
     </div>
