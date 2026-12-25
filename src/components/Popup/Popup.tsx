@@ -1,7 +1,6 @@
 import {forward} from '@enact/core/handle';
 import {FloatingLayer, FloatingLayerDecorator} from '@enact/ui/FloatingLayer';
 import Transition from '@enact/ui/Transition';
-import {Cell, Column, Row} from '@enact/ui/Layout';
 //import Scrim from '@enact/ui/FloatingLayer/Scrim';
 import React from 'react';
 
@@ -39,22 +38,37 @@ const OpenState = {
 	OPEN: 2
 };
 
+type PopupProps = {
+	children?: React.ReactNode;
+	noAnimation?: boolean;
+	onClose?: (...args: unknown[]) => void;
+	onHide?: (...args: unknown[]) => void;
+	onShow?: (...args: unknown[]) => void;
+	open?: boolean;
+};
+
+type PopupState = {
+	floatLayerOpen: boolean;
+	popupOpen: number;
+	prevOpen?: boolean;
+};
+
 const forwardClose = forward('onClose');
 const forwardHide = forward('onHide');
 const forwardShow = forward('onShow');
 
-class PopupBase extends React.Component {
+class PopupBase extends React.Component<PopupProps, PopupState> {
 
-	constructor (props) {
+	constructor (props: PopupProps) {
 		super(props);
 		this.state = {
-			floatLayerOpen: this.props.open,
+			floatLayerOpen: Boolean(this.props.open),
 			popupOpen: this.props.open ? OpenState.OPEN : OpenState.CLOSED,
 			prevOpen: this.props.open
 		};
 	}
 
-	static getDerivedStateFromProps (props, state) {
+	static getDerivedStateFromProps (props: PopupProps, state: PopupState) {
 		if (props.open !== state.prevOpen) {
 			if (props.open) {
 				return {
@@ -73,7 +87,7 @@ class PopupBase extends React.Component {
 		return null;
 	}
 
-	componentDidUpdate (prevProps, prevState) {
+	componentDidUpdate (prevProps: PopupProps) {
 		if (this.props.open !== prevProps.open) {
 			if (!this.props.noAnimation) {
 				//this.paused.pause();
@@ -96,7 +110,7 @@ class PopupBase extends React.Component {
 		document.removeEventListener('scroll', this.handleScroll);
 	}
 
-	handleScroll = (ev) => {
+	handleScroll = () => {
 		console.log('handleScroll: ', window.scrollY);
 	}
 
@@ -109,15 +123,15 @@ class PopupBase extends React.Component {
 		}
 	};
 
-	handleFloatingLayerClick = (ev) => {
+	handleFloatingLayerClick = (ev: React.MouseEvent<HTMLElement>) => {
 		const popup = ev.currentTarget.querySelector(`.${css.popup}`);
 		
-		if (this.props.onClose && !popup.contains(ev.target)) {
+		if (this.props.onClose && popup && ev.target instanceof Node && !popup.contains(ev.target)) {
 			forwardClose(ev, this.props);
 		}
 	};
 
-	handlePopupHide = (ev) => {
+	handlePopupHide = (ev: object) => {
 		forwardHide(ev, this.props);
 
 		this.setState({
@@ -125,7 +139,7 @@ class PopupBase extends React.Component {
 		});
 	};
 
-	handlePopupShow = (ev) => {
+	handlePopupShow = (ev: object) => {
 		forwardShow(ev, this.props);
 		//console.log('handlePopupShow');
 
@@ -135,7 +149,7 @@ class PopupBase extends React.Component {
 	};
 
 	render () {
-		const {children, onClose, open, ...rest} = this.props;
+		const {children, onClose: _onClose, open: _open, ...rest} = this.props;
 
 		return (
 			<FloatingLayer

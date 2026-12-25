@@ -2,7 +2,7 @@
 //import Spottable from '@enact/spotlight/Spottable';
 // import Image from "@enact/ui/Image";
 import classNames from "classnames";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import Image from "../Image";
@@ -53,35 +53,41 @@ const Linkable = hoc(defaultConfig, (config, Wrapped) => {
 };*/
 
 //const getLink = (link) => (`/${link}`);
-const getLinkComponent = (link) => {
-  const component = {
-    Link: null,
-    props: {},
-  };
-
+const ItemLink = ({
+  children,
+  link,
+}: {
+  children: ReactNode;
+  link?: string;
+}) => {
   if (link) {
-    component.Link = Link;
-    component.props.to = `/${link}`;
-  } else {
-    component.Link = Fragment;
+    return <Link to={`/${link}`}>{children}</Link>;
   }
 
-  return component;
+  return <Fragment>{children}</Fragment>;
 };
 
-const getTitle = ({ link, title, subtitle, ...rest }) => {
+const getTitle = ({
+  link,
+  title,
+  subtitle,
+  ...rest
+}: {
+  link?: string;
+  title?: ReactNode;
+  subtitle?: ReactNode;
+}) => {
   if (!title) {
     return null;
   }
-  const { Link, props } = getLinkComponent(link);
 
   return (
-    <Link {...props}>
+    <ItemLink link={link}>
       <span {...rest}>
         <span className={componentCSS.bold}>{title}</span>
         {subtitle ? <span> @ {subtitle}</span> : null}
       </span>
-    </Link>
+    </ItemLink>
   );
 };
 
@@ -106,17 +112,16 @@ const ItemBase = ({
 }: any) => {
   const classes = classNames(className, componentCSS.item);
   const ItemTitle = getTitle({ link, title, subtitle });
-  const { Link, props: linkProps } = getLinkComponent(link);
 
   return (
     <div {...rest} className={classes}>
-      <Link {...linkProps}>
+      <ItemLink link={link}>
         <Image
           className={componentCSS.image}
           sizing={sizing}
           src={src}
         />
-      </Link>
+      </ItemLink>
       <div className={componentCSS.content}>
         {title ? (
           <div className={componentCSS.title}>
