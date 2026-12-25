@@ -93,6 +93,7 @@ const ItemBase = ({
   description: _description,
   link,
   period: _period,
+  role,
   sizing = "fit",
   src,
   subtitle,
@@ -120,6 +121,7 @@ const ItemBase = ({
         {title ? (
           <div className={componentCSS.title}>
             {ItemTitle}
+            {role ? <div className={componentCSS.role}>{role}</div> : null}
             {year ? <div className={componentCSS.year}>{year}</div> : null}
           </div>
         ) : null}

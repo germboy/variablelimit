@@ -35,7 +35,7 @@ const getView = (item: number) => {
   const titleBase = "Portfolio";
   const title = (
     <span className={css.projectHeading}>
-      <span>
+      <span className={css.projectCrumbs}>
         <Link to={headerTitle[0].link}>{titleBase}</Link>
         <Delimiter>&gt;</Delimiter>
         {(items[item].useSubtitle && items[item].subtitle) || items[item].title}
@@ -49,7 +49,7 @@ const getView = (item: number) => {
   return (
     <>
       <Divider>{title}</Divider>
-      {items[item].view}
+      <div className={css.pageBody}>{items[item].view}</div>
     </>
   );
 };
