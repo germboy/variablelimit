@@ -21,10 +21,10 @@ const getBgImage = ({
 }: {
   placeholder: string;
   src: string;
-}) => {
+}): string | undefined => {
   const imageSrc = src || placeholder;
   // warning(imageSrc, 'Image requires that either the "placeholder" or "src" props be specified.');
-  if (!imageSrc) return null;
+  if (!imageSrc) return undefined;
   return placeholder && imageSrc !== placeholder
     ? `url("${imageSrc}"), url("${placeholder}")`
     : `url("${imageSrc}")`;
