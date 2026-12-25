@@ -1,11 +1,4 @@
-import ImageItem from "../../components/ImageItem";
 import Divider from "../../components/Divider";
-
-import image1 from "../../images/portfolio/authentic/image01.jpg";
-import image2 from "../../images/portfolio/authentic/image02.jpg";
-import image3 from "../../images/portfolio/authentic/image03.jpg";
-
-import css from "./index.module.scss";
 
 const Preview = (
   <p>

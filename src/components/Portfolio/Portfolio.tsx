@@ -37,6 +37,7 @@ type PortfolioItem = {
   css?: any;
   key?: string;
   period?: string;
+  role?: string;
   sizing?: "fit" | "fill" | "none";
   subtitle?: string;
   useSubtitle?: boolean;
@@ -44,38 +45,41 @@ type PortfolioItem = {
 
 const professionalItems: PortfolioItem[] = [
   {
-    badges: ["React", "TypeScript", "webOS", "Tizen", "Xbox"],
+    badges: ["TypeScript", "React", "webOS", "Tizen", "Xbox"],
     children: previewRumble,
     className: css.rumble,
     title: "Rumble",
     src: imageRumble,
     link: "portfolio/rumble",
     view: viewRumble,
-    year: "2022 – 2026 • Senior Software Engineer (CTV)",
+    year: "2022 – 2026",
+    role: "Senior Software Engineer (CTV)",
     period: "Aug 2022 – Sep 2026 • Senior Software Engineer (CTV)",
     sizing: "fill",
   },
   {
-    badges: ["React", "JavaScript", "Angular"],
+    badges: ["JavaScript", "React", "Angular"],
     children: previewAuthentic,
     className: css.authentic,
     title: "Authentic Digital",
     src: imageAuthentic,
     link: "portfolio/authentic-digital",
     view: viewAuthentic,
-    year: "2020 – 2022 • Software Architect",
+    year: "2020 – 2022",
+    role: "Software Architect",
     period: "Nov 2020 – Jul 2022 • Software Architect",
     sizing: "fill",
   },
   {
-    badges: ["React", "Enact", "JavaScript", "webOS"],
+    badges: ["JavaScript", "React", "Enact","webOS"],
     children: previewLG,
     className: css.lg,
     title: "LG Electronics",
     src: imageLG,
     link: "portfolio/lg-webos",
     view: viewLG,
-    year: "2013 – 2020 • Senior Software Engineer",
+    year: "2013 – 2020",
+    role: "Senior Software Engineer",
     period: "Mar 2013 – Sep 2020 • Senior Software Engineer",
     sizing: "fill",
   },
@@ -90,7 +94,8 @@ const professionalItems: PortfolioItem[] = [
     sizing: "fill",
     link: "portfolio/hp",
     view: viewHP,
-    year: "2011 – 2013 • Software Engineer",
+    year: "2011 – 2013",
+    role: "Software Engineer",
     period: "Jan 2011 – Mar 2013 • Software Engineer",
   },
   {
@@ -104,14 +109,15 @@ const professionalItems: PortfolioItem[] = [
     sizing: "fill",
     link: "portfolio/superinhuman",
     view: viewSuperInhuman,
-    year: "2009 – 2011 • Lead Software Engineer",
+    year: "2009 – 2011",
+    role: "Lead Software Engineer",
     period: "Jan 2009 – Mar 2011 • Lead Software Engineer",
   },
 ];
 
 const personalItems: PortfolioItem[] = [
   {
-    badges: ["React", "Enact", "webOS"],
+    badges: ["JavaScript", "React", "Enact", "webOS"],
     children: previewBackseatGamer,
     className: css.backseatGamer,
     title: "Backseat Gamer",

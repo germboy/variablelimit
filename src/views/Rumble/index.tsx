@@ -1,7 +1,5 @@
 import Divider from "../../components/Divider";
 
-import css from "./index.module.scss";
-
 const Preview = (
   <p>
     Technical lead for Connected TV streaming apps on LG webOS, Samsung Tizen,

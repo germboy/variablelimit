@@ -66,6 +66,14 @@
   }
 }
 
+.pageBody {
+  font-family: "DM Sans", sans-serif;
+
+  h3 {
+    font-family: "dosis";
+  }
+}
+
 .pageFade {
   padding: 0 10px;
   animation: pageFadeIn 180ms ease;
@@ -139,6 +147,20 @@
         }
       }
     }
+  }
+
+  .projectHeading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .projectCrumbs {
+    width: 100%;
+  }
+
+  .projectYear {
+    margin-left: 0;
+    white-space: normal;
   }
 }
 

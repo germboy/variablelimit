@@ -1,5 +1,4 @@
 import classNames from "classnames";
-// import React from 'react';
 
 import css from "./Divider.module.scss";
 

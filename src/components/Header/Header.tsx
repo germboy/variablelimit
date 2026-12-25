@@ -1,6 +1,5 @@
 // @ts-nocheck
 
-// import {Cell, Row} from '@enact/ui/Layout';
 import { Cell, Row } from "../Layout/Layout";
 import React, { Fragment } from "react";
 import { Link } from "react-router-dom";

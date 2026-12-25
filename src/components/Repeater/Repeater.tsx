@@ -1,14 +1,15 @@
 import classNames from "classnames";
+import type { ComponentType, ElementType } from "react";
 
 import css from "./Repeater.module.scss";
 
 type Props = {
-  childComponent: any;
+  childComponent: ComponentType<any>;
   children: any[];
-  component: string;
+  component: ElementType;
 
   className?: string;
-  itemProps: object;
+  itemProps?: object;
 };
 
 const childProp = "children";

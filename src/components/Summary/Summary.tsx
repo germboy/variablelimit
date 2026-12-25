@@ -1,34 +1,5 @@
 import css from "./Summary.module.scss";
 
-const skillGroups = [
-  {
-    label: "Languages",
-    items: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
-  },
-  {
-    label: "Frameworks",
-    items: ["React", "Preact", "Enact", "Zustand", "Redux"],
-  },
-  {
-    label: "Frontend",
-    items: [
-      "Component Architecture",
-      "Cross-Platform UI",
-      "HLS / Media Playback",
-      "Accessibility",
-      "Internationalization",
-    ],
-  },
-  {
-    label: "Quality",
-    items: ["Performance Optimization", "Testing", "Sentry"],
-  },
-  {
-    label: "Tools",
-    items: ["Node.js", "Webpack", "Vite", "Git"],
-  },
-];
-
 const Summary = () => {
   return (
     <section className={css.summary}>
