@@ -1,11 +1,9 @@
 import Repeater from "../Repeater";
 
 import Item from "../Item";
-import viewBadKitty, { Preview as previewBadKitty } from "../../views/BadKitty";
 import viewBackseatGamer, {
   Preview as previewBackseatGamer,
 } from "../../views/BackseatGamer";
-import viewRadius, { Preview as previewRadius } from "../../views/Radius";
 import viewNoble, { Preview as previewNoble } from "../../views/Noble";
 import viewKanpai, { Preview as previewKanpai } from "../../views/Kanpai";
 import viewPorva, { Preview as previewPorva } from "../../views/Porva";
@@ -19,9 +17,7 @@ import css from "./Portfolio.module.scss";
 
 import imageLG from "../../images/portfolio/lg/card-thumb.png";
 import imageBackseatGamer from "../../images/portfolio/backseatGamer/card-thumb.png";
-// import imageRadius from "../../images/portfolio/radius/card-thumb.png";
 import imageNoble from "../../images/portfolio/noble/card-thumb.png";
-// import imageBadKitty from "../../images/portfolio/badKitty/card-thumb.png";
 import imageKanpai from "../../images/portfolio/kanpai/card-thumb.png";
 import imageHP from "../../images/portfolio/hp/card-thumb.png";
 import imagePorva from "../../images/portfolio/porva/card-thumb.png";
@@ -147,30 +143,6 @@ const personalItems: PortfolioItem[] = [
     view: viewPorva,
     year: "2020",
   },
-  // {
-  //   badges: ["JavaScript", "webOS"],
-  //   children: previewRadius,
-  //   className: css.radius,
-  //   title: "Radius",
-  //   subtitle: "SuperInhuman Industries",
-  //   src: imageRadius,
-  //   sizing: "fill",
-  //   link: "portfolio/radius",
-  //   view: viewRadius,
-  //   year: "2011",
-  // },
-  // {
-  //   badges: ["JavaScript", "webOS"],
-  //   children: previewBadKitty,
-  //   className: css.badKitty,
-  //   title: "Bad Kitty",
-  //   subtitle: "SuperInhuman Industries",
-  //   src: imageBadKitty,
-  //   sizing: "fill",
-  //   link: "portfolio/bad-kitty",
-  //   view: viewBadKitty,
-  //   year: "2010",
-  // },
   {
     badges: ["WordPress", "JavaScript"],
     children: previewKanpai,
