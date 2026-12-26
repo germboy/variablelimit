@@ -1,7 +1,6 @@
 import classNames from "classnames";
 import React from "react";
 import {
-  BrowserRouter as Router,
   Link,
   Switch,
   Route,
@@ -130,13 +129,11 @@ const ScrollToTop = withRouter(ScrollToTopBase);
 
 const AppBase = () => {
   return (
-    <Router>
-      <ScrollToTop>
-        <Page>
-          <RouteFade>{getPages()}</RouteFade>
-        </Page>
-      </ScrollToTop>
-    </Router>
+    <ScrollToTop>
+      <Page>
+        <RouteFade>{getPages()}</RouteFade>
+      </Page>
+    </ScrollToTop>
   );
 };
 
